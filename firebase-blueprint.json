@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only private account data containing PII and saved preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "authProvider": { "type": "string", "maxLength": 40 },
+        "savedPostIds": { "type": "array", "description": "Up to 100 bookmarked post IDs." },
+        "followingIds": { "type": "array", "description": "Up to 200 followed creator IDs." },
+        "blockedIds": { "type": "array", "description": "Up to 200 blocked user IDs." },
+        "isVerified": { "type": "boolean" },
+        "verifiedPlan": { "type": "string", "enum": ["none", "monthly", "annual", "creator"] },
+        "lastPaymentRef": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "authProvider", "isVerified", "verifiedPlan", "createdAt", "updatedAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Public social profile visible to signed-in users without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 36 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "avatarInitials": { "type": "string", "maxLength": 4 },
+        "avatarColor": { "type": "string", "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 150000 },
+        "isVerified": { "type": "boolean" },
+        "verifiedPlan": { "type": "string", "enum": ["none", "monthly", "annual", "creator"] },
+        "verifiedDays": { "type": "number" },
+        "verifiedExpiresAtMs": { "type": "number" },
+        "role": { "type": "string", "enum": ["member", "manager", "admin"] },
+        "postsCount": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "isVerified", "verifiedPlan", "postsCount", "followersCount", "followingCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Feed photo post with optional filter and music track.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorDisplayName": { "type": "string", "maxLength": 64 },
+        "authorAvatarColor": { "type": "string", "maxLength": 80 },
+        "authorIsVerified": { "type": "boolean" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "caption": { "type": "string", "maxLength": 1000 },
+        "location": { "type": "string", "maxLength": 80 },
+        "filter": { "type": "string", "maxLength": 32 },
+        "musicTrackId": { "type": "string", "maxLength": 64 },
+        "musicTitle": { "type": "string", "maxLength": 80 },
+        "musicArtist": { "type": "string", "maxLength": 80 },
+        "musicPreviewUrl": { "type": "string", "maxLength": 500 },
+        "musicArtworkUrl": { "type": "string", "maxLength": 500 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorIsVerified", "imageUrl", "caption", "likesCount", "commentsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comment on a post or reel, with optional animated GIF attachment.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorIsVerified": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "gifUrl": { "type": "string", "maxLength": 500, "pattern": "^(https://.*|/gifs/[a-zA-Z0-9_\\-]+\\.gif)$" },
+        "gifTitle": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "authorId", "authorUsername", "authorIsVerified", "text", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour style story card with music sticker and overlay text.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorAvatarColor": { "type": "string", "maxLength": 80 },
+        "authorIsVerified": { "type": "boolean" },
+        "mediaUrl": { "type": "string", "maxLength": 350000 },
+        "bgGradient": { "type": "string", "maxLength": 120 },
+        "overlayText": { "type": "string", "maxLength": 240 },
+        "musicTrackId": { "type": "string", "maxLength": 64 },
+        "musicTitle": { "type": "string", "maxLength": 80 },
+        "musicArtist": { "type": "string", "maxLength": 80 },
+        "musicPreviewUrl": { "type": "string", "maxLength": 500 },
+        "musicArtworkUrl": { "type": "string", "maxLength": 500 },
+        "likesCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorIsVerified", "bgGradient", "likesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Vertical full-screen reel card with music and engagement counts.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUsername": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "authorAvatarColor": { "type": "string", "maxLength": 80 },
+        "authorIsVerified": { "type": "boolean" },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "filter": { "type": "string", "maxLength": 32 },
+        "musicTrackId": { "type": "string", "maxLength": 64 },
+        "musicTitle": { "type": "string", "maxLength": 80 },
+        "musicArtist": { "type": "string", "maxLength": 80 },
+        "musicPreviewUrl": { "type": "string", "maxLength": 500 },
+        "musicArtworkUrl": { "type": "string", "maxLength": 500 },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorIsVerified", "mediaUrl", "caption", "likesCount", "commentsCount", "sharesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Verification": {
+      "title": "Verification",
+      "description": "Blue Tick paid verification subscription receipt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 40 },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "planId": { "type": "string", "enum": ["monthly", "annual", "creator"] },
+        "planName": { "type": "string", "maxLength": 60 },
+        "amountInr": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "expiresAtMs": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "card", "netbanking", "admin_grant"] },
+        "paymentDetail": { "type": "string", "maxLength": 64 },
+        "referenceId": { "type": "string", "maxLength": 64 },
+        "grantedByAdmin": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "active", "revoked"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "planId", "planName", "amountInr", "paymentMethod", "referenceId", "status", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct message between signed-in users.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "receiverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUsername": { "type": "string", "maxLength": 40 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "senderUsername", "text", "createdAt"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "Marker document representing a user's like on a post or reel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Call": {
+      "title": "Call",
+      "description": "WebRTC audio/video call signaling document between two users.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerUsername": { "type": "string", "maxLength": 40 },
+        "calleeUsername": { "type": "string", "maxLength": 40 },
+        "callerAvatarColor": { "type": "string", "maxLength": 80 },
+        "type": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "accepted", "declined", "ended"] },
+        "offerSdp": { "type": "string", "maxLength": 20000 },
+        "answerSdp": { "type": "string", "maxLength": 20000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "calleeId", "callerUsername", "calleeUsername", "type", "status", "createdAt", "updatedAt"]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate for establishing peer-to-peer calls.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["caller", "callee"] },
+        "candidate": { "type": "string", "maxLength": 2000 },
+        "sdpMid": { "type": "string", "maxLength": 64 },
+        "sdpMLineIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "role", "candidate", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "User-submitted safety or policy violation report reviewed by app owner.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUsername": { "type": "string", "maxLength": 40 },
+        "targetType": { "type": "string", "enum": ["post", "reel", "story", "user", "message"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetLabel": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "enum": ["spam", "harassment", "nudity", "hate", "scam", "copyright", "other"] },
+        "details": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterUsername", "targetType", "targetId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private account data and PII."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public social profiles without PII."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Community feed posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/Like" },
+      "description": "Per-user likes on a post."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on a post."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "Stories with optional music track and text overlay."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Vertical reels feed with music."
+    },
+    "/reels/{reelId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/Like" },
+      "description": "Per-user likes on a reel."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments on a reel."
+    },
+    "/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/Verification" },
+      "description": "Paid Blue Tick subscription receipts."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Direct messages between users."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/Call" },
+      "description": "WebRTC audio/video call signaling sessions."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "ICE candidates exchanged during WebRTC call setup."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User safety reports reviewed strictly by the app owner."
+    }
+  }
+}

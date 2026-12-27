@@ -1,0 +1,6 @@
+{
+  "name": "Mkgram",
+  "description": "Mkgram — mobile-first photo, story, and reels social app with built-in music studio, dedicated post composer, and paid Blue Tick verification.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
